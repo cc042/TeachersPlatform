@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Your Private Teaching Platform — Built For You</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/cc042/logo/main/logoFavicon.png"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --cream:   #FAF7F2;
+      --ink:     #1C2733;
+      --gold:    #C8922A;
+      --gold-lt: #F0D9A8;
+      --sage:    #4A7C6F;
+      --sage-lt: #D4E8E3;
+      --muted:   #6B7885;
+      --white:   #FFFFFF;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      padding: 18px 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250,247,242,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(28,39,51,0.08);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo img {
+      height: 36px;
+      width: 36px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-cta {
+      background: var(--ink);
+      color: var(--cream);
+      border: none;
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: .85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background .25s, transform .2s;
+    }
+    .nav-cta:hover { background: var(--gold); transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 120px 48px 80px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 80% 30%, rgba(200,146,42,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(74,124,111,0.08) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    /* Decorative circles */
+    .hero-bg::before {
+      content: '';
+      position: absolute;
+      width: 500px; height: 500px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,146,42,0.15);
+      right: -100px; top: 50%;
+      transform: translateY(-50%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      border: 1px solid rgba(74,124,111,0.15);
+      right: 50px; top: 30%;
+    }
+
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+      position: relative;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--sage-lt);
+      color: var(--sage);
+      font-size: .78rem; font-weight: 600;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 6px 14px; border-radius: 50px;
+      margin-bottom: 24px;
+      opacity: 0; animation: fadeUp .6s .1s forwards;
+    }
+    .hero-tag::before {
+      content: ''; width: 6px; height: 6px;
+      border-radius: 50%; background: var(--sage);
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.6rem, 4.5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -.03em;
+      margin-bottom: 20px;
+      opacity: 0; animation: fadeUp .6s .2s forwards;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 440px;
+      margin-bottom: 36px;
+      font-weight: 400;
+      opacity: 0; animation: fadeUp .6s .35s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 14px; flex-wrap: wrap;
+      opacity: 0; animation: fadeUp .6s .5s forwards;
+    }
+    .btn-primary {
+      background: var(--ink); color: var(--cream);
+      padding: 14px 32px; border-radius: 50px;
+      font-size: .95rem; font-weight: 600;
+      text-decoration: none;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 20px rgba(28,39,51,0.2);
+    }
+    .btn-primary:hover { background: var(--gold); transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,146,42,0.3); }
+    .btn-secondary {
+      background: transparent; color: var(--ink);
+      padding: 14px 28px; border-radius: 50px;
+      font-size: .95rem; font-weight: 500;
+      text-decoration: none; border: 1.5px solid rgba(28,39,51,0.2);
+      transition: border-color .25s, background .25s;
+    }
+    .btn-secondary:hover { border-color: var(--gold); background: var(--gold-lt); }
+
+    /* Hero visual card */
+    .hero-visual {
+      opacity: 0; animation: fadeLeft .7s .4s forwards;
+    }
+    .mock-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 32px;
+      box-shadow: 0 24px 64px rgba(28,39,51,0.12);
+      border: 1px solid rgba(28,39,51,0.06);
+    }
+    .mock-bar {
+      display: flex; gap: 6px; margin-bottom: 20px;
+    }
+    .mock-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+    }
+    .mock-dot:nth-child(1) { background: #FF6058; }
+    .mock-dot:nth-child(2) { background: #FEBC2E; }
+    .mock-dot:nth-child(3) { background: #28C840; }
+    .mock-site-header {
+      background: var(--ink); border-radius: 10px;
+      padding: 20px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .mock-site-logo {
+      font-family: 'Playfair Display', serif;
+      color: var(--cream); font-size: 1rem; font-weight: 700;
+    }
+    .mock-nav-dots {
+      display: flex; gap: 10px;
+    }
+    .mock-nav-dot {
+      width: 36px; height: 6px; border-radius: 3px;
+      background: rgba(255,255,255,0.25);
+    }
+    .mock-hero-section {
+      background: linear-gradient(135deg, var(--sage-lt), #e8f4f0);
+      border-radius: 10px; padding: 24px; margin-bottom: 14px;
+    }
+    .mock-h { width: 70%; height: 12px; border-radius: 6px; background: var(--ink); margin-bottom: 8px; }
+    .mock-h.short { width: 50%; }
+    .mock-p { width: 90%; height: 7px; border-radius: 4px; background: rgba(28,39,51,0.18); margin-bottom: 6px; }
+    .mock-p.medium { width: 75%; }
+    .mock-btn-row { display: flex; gap: 8px; margin-top: 14px; }
+    .mock-btn {
+      height: 28px; border-radius: 14px;
+      background: var(--ink);
+    }
+    .mock-btn:first-child { width: 80px; }
+    .mock-btn:last-child { width: 60px; background: transparent; border: 1.5px solid var(--ink); }
+    .mock-cards-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+    .mock-mini-card {
+      background: var(--cream); border-radius: 8px; padding: 14px;
+      border: 1px solid rgba(28,39,51,0.08);
+    }
+    .mock-icon { width: 24px; height: 24px; border-radius: 6px; background: var(--gold-lt); margin-bottom: 8px; }
+    .mock-mini-h { width: 80%; height: 6px; border-radius: 3px; background: var(--ink); margin-bottom: 5px; }
+    .mock-mini-p { width: 90%; height: 5px; border-radius: 3px; background: rgba(28,39,51,0.2); }
+
+    /* Trust badge */
+    .trust-strip {
+      display: flex; gap: 8px; align-items: center; margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(28,39,51,0.08);
+    }
+    .trust-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      border: 2px solid var(--white);
+      font-size: .65rem; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--white); margin-left: -8px;
+    }
+    .trust-avatar:first-child { margin-left: 0; }
+    .trust-avatar:nth-child(1) { background: var(--sage); }
+    .trust-avatar:nth-child(2) { background: var(--gold); }
+    .trust-avatar:nth-child(3) { background: #7C6F9C; }
+    .trust-text { font-size: .75rem; color: var(--muted); margin-left: 6px; }
+    .trust-text strong { color: var(--ink); }
+
+    /* ── SECTION SHARED ── */
+    section { padding: 100px 48px; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-size: .75rem; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -.02em;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--muted); line-height: 1.75;
+      max-width: 520px;
+    }
+
+    /* ── ABOUT / WHO ── */
+    #about {
+      background: var(--ink);
+      color: var(--cream);
+    }
+    #about .section-title { color: var(--cream); }
+    #about .section-sub { color: rgba(250,247,242,0.65); max-width: 100%; }
+    #about .section-label { color: var(--gold); }
+
+    .about-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+      margin-top: 56px;
+    }
+    .about-text-col {}
+    .about-highlight {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 400;
+      font-style: italic;
+      line-height: 1.5;
+      color: var(--gold-lt);
+      margin-bottom: 24px;
+    }
+    .about-body {
+      font-size: .975rem; line-height: 1.85;
+      color: rgba(250,247,242,0.7);
+      margin-bottom: 16px;
+    }
+    .about-stats {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px;
+    }
+    .stat-box {
+      padding: 24px;
+      border: 1px solid rgba(250,247,242,0.12);
+      border-radius: 14px;
+    }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem; font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .stat-label { font-size: .82rem; color: rgba(250,247,242,0.55); }
+
+    .about-visual-col {
+      position: relative;
+    }
+    .about-card-main {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 20px; padding: 32px;
+    }
+    .about-step {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .about-step:last-child { border-bottom: none; }
+    .step-num {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: .85rem; color: var(--ink);
+      flex-shrink: 0;
+    }
+    .step-content h4 { font-size: .95rem; font-weight: 600; color: var(--cream); margin-bottom: 4px; }
+    .step-content p { font-size: .82rem; color: rgba(250,247,242,0.55); line-height: 1.6; }
+
+    /* ── WHAT I BUILD ── */
+    #features { background: var(--cream); }
+    .features-header {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      align-items: end; margin-bottom: 60px;
+    }
+    .features-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+    }
+    .feature-card {
+      background: var(--white);
+      border: 1px solid rgba(28,39,51,0.07);
+      border-radius: 18px; padding: 32px;
+      transition: transform .3s, box-shadow .3s;
+      cursor: default;
+    }
+    .feature-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 48px rgba(28,39,51,0.1);
+    }
+    .feature-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+    .feature-icon.green { background: var(--sage-lt); }
+    .feature-icon.gold  { background: var(--gold-lt); }
+    .feature-icon.ink   { background: rgba(28,39,51,0.08); }
+    .feature-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 10px; }
+    .feature-card p { font-size: .875rem; color: var(--muted); line-height: 1.7; }
+    .feature-tag {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: .72rem; font-weight: 600;
+      letter-spacing: .06em; text-transform: uppercase;
+      padding: 4px 10px; border-radius: 50px;
+      background: var(--sage-lt); color: var(--sage);
+    }
+
+    /* ── WHY ME ── */
+    #why {
+      background: linear-gradient(160deg, #F5F0E8 0%, var(--cream) 100%);
+    }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px;
+      align-items: center; margin-top: 56px;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 20px; }
+    .why-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 22px;
+      background: var(--white);
+      border-radius: 16px;
+      border: 1px solid rgba(28,39,51,0.07);
+      transition: border-color .25s;
+    }
+    .why-item:hover { border-color: var(--gold); }
+    .why-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: var(--gold-lt);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; flex-shrink: 0;
+    }
+    .why-item h4 { font-size: .95rem; font-weight: 700; margin-bottom: 4px; }
+    .why-item p { font-size: .83rem; color: var(--muted); line-height: 1.65; }
+
+    /* Testimonial-style quote */
+    .quote-block {
+      background: var(--ink);
+      border-radius: 24px; padding: 40px;
+      position: relative; overflow: hidden;
+    }
+    .quote-block::before {
+      content: '"';
+      position: absolute; top: -10px; left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 12rem; font-weight: 700;
+      color: rgba(200,146,42,0.15);
+      line-height: 1;
+    }
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem; font-style: italic;
+      color: var(--cream);
+      line-height: 1.6;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .quote-author { display: flex; gap: 14px; align-items: center; }
+    .quote-avatar {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), #a06f1c);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--white); font-weight: 700;
+    }
+    .quote-name { font-size: .9rem; font-weight: 700; color: var(--cream); }
+    .quote-role { font-size: .78rem; color: rgba(250,247,242,0.5); }
+    .stars {
+      display: flex; gap: 3px; margin-bottom: 16px;
+      position: relative;
+    }
+    .star { color: var(--gold); font-size: 1rem; }
+
+    /* ── PRICING / CTA ── */
+    #cta { background: var(--cream); text-align: center; padding: 80px 48px 100px; }
+    #cta .section-label { display: block; margin-bottom: 12px; }
+    #cta .section-title { max-width: 640px; margin: 0 auto 16px; }
+    #cta .section-sub { margin: 0 auto 48px; }
+
+    .cta-cards {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 24px; max-width: 900px; margin: 0 auto 48px;
+    }
+    .cta-card {
+      background: var(--white);
+      border: 1.5px solid rgba(28,39,51,0.1);
+      border-radius: 20px; padding: 36px 28px;
+      text-align: left; transition: transform .3s, box-shadow .3s;
+      position: relative;
+    }
+    .cta-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(28,39,51,0.1); }
+    .cta-card.featured {
+      background: var(--ink); border-color: var(--ink);
+      transform: translateY(-8px);
+      box-shadow: 0 20px 56px rgba(28,39,51,0.22);
+    }
+    .cta-card.featured:hover { transform: translateY(-12px); }
+    .featured-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: var(--ink);
+      font-size: .72rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase;
+      padding: 5px 14px; border-radius: 50px;
+    }
+    .plan-name { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+    .cta-card.featured .plan-name { color: rgba(250,247,242,0.6); }
+    .plan-price {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 700; color: var(--ink); margin-bottom: 6px;
+    }
+    .cta-card.featured .plan-price { color: var(--cream); }
+    .plan-desc { font-size: .83rem; color: var(--muted); margin-bottom: 24px; line-height: 1.6; }
+    .cta-card.featured .plan-desc { color: rgba(250,247,242,0.55); }
+    .plan-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .plan-features li {
+      display: flex; gap: 10px; align-items: flex-start;
+      font-size: .85rem; color: var(--ink);
+    }
+    .cta-card.featured .plan-features li { color: rgba(250,247,242,0.8); }
+    .plan-features li::before {
+      content: '✓';
+      color: var(--sage); font-weight: 700; flex-shrink: 0;
+    }
+    .cta-card.featured .plan-features li::before { color: var(--gold); }
+    .plan-btn {
+      display: block; width: 100%;
+      background: var(--ink); color: var(--cream);
+      padding: 13px; border-radius: 50px;
+      text-align: center; font-weight: 600; font-size: .9rem;
+      text-decoration: none;
+      border: 1.5px solid var(--ink);
+      transition: background .25s, color .25s, transform .2s;
+    }
+    .plan-btn:hover { background: var(--gold); border-color: var(--gold); transform: translateY(-1px); }
+    .cta-card.featured .plan-btn {
+      background: var(--gold); color: var(--ink); border-color: var(--gold);
+    }
+    .cta-card.featured .plan-btn:hover { background: #e0a830; }
+
+    .cta-note { font-size: .83rem; color: var(--muted); }
+    .cta-note a { color: var(--sage); text-decoration: underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--ink);
+      color: rgba(250,247,242,0.55);
+      padding: 48px;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 24px;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700; color: var(--cream);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; }
+    .footer-links a { color: rgba(250,247,242,0.55); text-decoration: none; font-size: .85rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-right { font-size: .8rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeLeft {
+      from { opacity: 0; transform: translateX(32px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      #hero { padding: 100px 24px 60px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { display: none; }
+      .about-grid, .why-grid, .features-header { grid-template-columns: 1fr; gap: 40px; }
+      section { padding: 70px 24px; }
+      .features-grid { grid-template-columns: 1fr 1fr; }
+      .cta-cards { grid-template-columns: 1fr; max-width: 400px; }
+      .cta-card.featured { transform: none; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+    @media (max-width: 560px) {
+      .features-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <img src="https://raw.githubusercontent.com/cc042/logo/main/logoFavicon.png" alt="Logo" onerror="this.style.display='none'"/>
+    Youssef<span>.</span>dev
+  </div>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Let's Talk</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-tag">One Teacher. One Platform. Built For You.</div>
+      <h1 class="hero-title">
+        Not a website.<br>
+        A complete<br>
+        <em>teaching platform.</em>
+      </h1>
+      <p class="hero-sub">
+        I build a fully private digital platform — just for you, the independent teacher.
+        Manage multiple groups, share materials, track grades, communicate with students,
+        collect payments, and keep parents in the loop. All in one place. No school involved.
+      </p>
+      <div class="hero-actions">
+        <a href="#cta" class="btn-primary">Let's Build Yours</a>
+        <a href="#features" class="btn-secondary">See What's Inside →</a>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="mock-card">
+        <div class="mock-bar">
+          <div class="mock-dot"></div>
+          <div class="mock-dot"></div>
+          <div class="mock-dot"></div>
+        </div>
+        <!-- Platform dashboard preview -->
+        <div class="mock-site-header">
+          <div class="mock-site-logo">Mr. Youssef · Dashboard</div>
+          <div class="mock-nav-dots">
+            <div class="mock-nav-dot"></div>
+            <div class="mock-nav-dot"></div>
+            <div class="mock-nav-dot"></div>
+          </div>
+        </div>
+        <!-- Stats row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div style="background:var(--sage-lt);border-radius:8px;padding:10px 12px;">
+            <div style="font-size:1.1rem;font-weight:700;color:var(--sage);">4</div>
+            <div style="font-size:.65rem;color:#6B7885;margin-top:1px;">Groups</div>
+          </div>
+          <div style="background:var(--gold-lt);border-radius:8px;padding:10px 12px;">
+            <div style="font-size:1.1rem;font-weight:700;color:var(--gold);">38</div>
+            <div style="font-size:.65rem;color:#6B7885;margin-top:1px;">Students</div>
+          </div>
+          <div style="background:rgba(28,39,51,0.07);border-radius:8px;padding:10px 12px;">
+            <div style="font-size:1.1rem;font-weight:700;color:var(--ink);">12</div>
+            <div style="font-size:.65rem;color:#6B7885;margin-top:1px;">Materials</div>
+          </div>
+        </div>
+        <!-- Groups list -->
+        <div style="background:var(--cream);border-radius:10px;padding:12px;margin-bottom:10px;">
+          <div style="font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6B7885;margin-bottom:8px;">My Groups</div>
+          <div style="display:flex;flex-direction:column;gap:6px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:7px;padding:8px 10px;">
+              <span style="font-size:.75rem;font-weight:600;color:var(--ink);">Physics — Grade 10</span>
+              <span style="background:var(--sage-lt);color:var(--sage);font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:10px;">12 students</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:7px;padding:8px 10px;">
+              <span style="font-size:.75rem;font-weight:600;color:var(--ink);">Physics — Grade 11</span>
+              <span style="background:var(--gold-lt);color:var(--gold);font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:10px;">9 students</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:7px;padding:8px 10px;">
+              <span style="font-size:.75rem;font-weight:600;color:var(--ink);">Physics — Grade 12</span>
+              <span style="background:rgba(28,39,51,0.08);color:var(--ink);font-size:.6rem;font-weight:700;padding:2px 7px;border-radius:10px;">17 students</span>
+            </div>
+          </div>
+        </div>
+        <!-- Recent message notification -->
+        <div style="background:#1C2733;border-radius:10px;padding:10px 14px;display:flex;gap:10px;align-items:center;">
+          <span style="font-size:1rem;">💬</span>
+          <div>
+            <div style="font-size:.72rem;font-weight:600;color:#FAF7F2;">Sara K. asked a question</div>
+            <div style="font-size:.65rem;color:rgba(250,247,242,0.5);">Grade 11 group · 2 min ago</div>
+          </div>
+          <div style="margin-left:auto;background:var(--gold);color:#1C2733;font-size:.6rem;font-weight:700;padding:3px 8px;border-radius:8px;">Reply</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">What Exactly Is This?</div>
+    <h2 class="section-title" style="color:var(--cream);">A private platform<br>built <em style="font-style:italic;color:var(--gold-lt);">around you</em></h2>
+
+    <div class="about-grid">
+      <div class="about-text-col reveal">
+        <p class="about-highlight">"This isn't a homepage. It's a fully working system — built exclusively for one teacher."</p>
+        <p class="about-body">
+          Most teachers piece together WhatsApp groups, Google Forms, and paper notebooks to manage their students.
+          That's not professional, and it's exhausting. I build you a proper platform — one place where
+          everything lives, works together, and runs under your name.
+        </p>
+        <p class="about-body">
+          You get <strong style="color:var(--cream);">multiple private groups</strong> (one per grade or subject),
+          a student Q&A system, file sharing, grade tracking, payment collection, and parent notifications.
+          It's built specifically for <em>you</em> — not a school, not a company, just your independent teaching business.
+        </p>
+        <div class="about-stats">
+          <div class="stat-box">
+            <div class="stat-num">1</div>
+            <div class="stat-label">Teacher per platform — fully yours</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Groups — one per grade you teach</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">100%</div>
+            <div class="stat-label">Private — join by code only</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">0</div>
+            <div class="stat-label">School involvement. Ever.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-visual-col reveal">
+        <div class="about-card-main">
+          <div class="about-step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>We define your platform</h4>
+              <p>A short call to map your grades, subjects, workflow, and what you need from the system.</p>
+            </div>
+          </div>
+          <div class="about-step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>I build your platform</h4>
+              <p>Your branded system — groups, dashboard, student area, chat, payments — built and configured for you.</p>
+            </div>
+          </div>
+          <div class="about-step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>You review everything</h4>
+              <p>We walk through the whole platform together. Nothing goes live until you're fully satisfied.</p>
+            </div>
+          </div>
+          <div class="about-step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>You take over</h4>
+              <p>Share join codes, onboard your students, and start running your classes — professionally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="features-header reveal">
+      <div>
+        <div class="section-label">Platform Features</div>
+        <h2 class="section-title">Every tool you need to run your classes professionally</h2>
+      </div>
+      <p class="section-sub">
+        This is a real working platform — not a brochure site. Students log in, interact, and
+        learn. You manage everything from one clean dashboard.
+      </p>
+    </div>
+
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon green">👥</div>
+        <h3>Multiple Private Groups</h3>
+        <p>Create a separate group for each grade you teach. Each group has its own join code — no student gets in unless you let them.</p>
+        <span class="feature-tag">Organization</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon gold">💬</div>
+        <h3>Student Q&A — Ask the Teacher</h3>
+        <p>Students can ask questions directly inside the platform. You answer when you're ready. Everything is organized and on record.</p>
+        <span class="feature-tag">Communication</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon ink">📁</div>
+        <h3>Materials & File Sharing</h3>
+        <p>Upload PDFs, sheets, videos, or any file to your group. Every upload automatically notifies parents via SMS or WhatsApp.</p>
+        <span class="feature-tag">Content</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon gold">📊</div>
+        <h3>Grade Tracking</h3>
+        <p>Record grades per student, per assignment, per group. Students see their own results. You stay organized without spreadsheets.</p>
+        <span class="feature-tag">Tracking</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon green">🔔</div>
+        <h3>Parent Notifications</h3>
+        <p>Parents are notified automatically via SMS or WhatsApp whenever something important happens — new material, grades, payments.</p>
+        <span class="feature-tag">Transparency</span>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon ink">💳</div>
+        <h3>Payments Inside the Platform</h3>
+        <p>Collect fees through Visa, Vodafone Cash, or Fawry — all within the platform. No cash. No confusion. Full payment history for everyone.</p>
+        <span class="feature-tag">Payments</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY ME -->
+<section id="why">
+  <div class="section-inner">
+    <div class="section-label">Why Trust Me With This</div>
+    <h2 class="section-title reveal">You're not buying a template.<br>You're getting a <em style="font-style:italic;color:var(--gold);">partner.</em></h2>
+
+    <div class="why-grid">
+      <div class="why-list">
+        <div class="why-item reveal">
+          <div class="why-icon">🎯</div>
+          <div>
+            <h4>Built Specifically For Independent Teachers</h4>
+            <p>This platform is designed around how private teachers actually work — not schools, not companies. Every feature exists because a teacher needs it.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🔒</div>
+          <div>
+            <h4>Fully Private & Secure</h4>
+            <p>No public listings. No open sign-ups. Students join only with a code you control. Your platform, your rules — completely closed to outsiders.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🛡️</div>
+          <div>
+            <h4>Transparent Process — No Surprises</h4>
+            <p>I show you every step before it goes live. No confusing jargon, no hidden steps. You'll always know exactly what's being built and why.</p>
+          </div>
+        </div>
+        <div class="why-item reveal">
+          <div class="why-icon">🤝</div>
+          <div>
+            <h4>You Own It Completely</h4>
+            <p>Your platform. Your data. Your students. When it's done, everything is handed over to you — no dependencies, no monthly lock-in.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal">
+        <!-- Honest "what you get" commitment block instead of fake testimonial -->
+        <div class="quote-block">
+          <div style="font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;">My Commitment to You</div>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:8px;background:rgba(200,146,42,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;">✓</div>
+              <div>
+                <div style="font-size:.9rem;font-weight:600;color:var(--cream);margin-bottom:3px;">Nothing goes live without your approval</div>
+                <div style="font-size:.8rem;color:rgba(250,247,242,0.5);line-height:1.6;">You review every screen, every flow, every feature before students can access it.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:8px;background:rgba(200,146,42,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;">✓</div>
+              <div>
+                <div style="font-size:.9rem;font-weight:600;color:var(--cream);margin-bottom:3px;">I explain everything in plain language</div>
+                <div style="font-size:.8rem;color:rgba(250,247,242,0.5);line-height:1.6;">No tech overwhelm. If you have a question at any point, I answer it directly and clearly.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:8px;background:rgba(200,146,42,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;">✓</div>
+              <div>
+                <div style="font-size:.9rem;font-weight:600;color:var(--cream);margin-bottom:3px;">I stay available after launch</div>
+                <div style="font-size:.8rem;color:rgba(250,247,242,0.5);line-height:1.6;">Need a change after go-live? Have a question about how something works? I'm reachable.</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:14px;align-items:flex-start;">
+              <div style="width:28px;height:28px;border-radius:8px;background:rgba(200,146,42,0.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.85rem;">✓</div>
+              <div>
+                <div style="font-size:.9rem;font-weight:600;color:var(--cream);margin-bottom:3px;">One platform. One teacher. Full focus.</div>
+                <div style="font-size:.8rem;color:rgba(250,247,242,0.5);line-height:1.6;">I'm not building a generic product for thousands of users. This is built around your specific way of teaching.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner">
+    <span class="section-label">Get Started</span>
+    <h2 class="section-title reveal">One platform.<br>Built for <em style="font-style:italic;color:var(--gold);">one teacher.</em></h2>
+    <p class="section-sub reveal" style="margin: 0 auto 56px;">
+      I build one platform at a time, with full focus. If you're an independent teacher
+      who's serious about running a professional private operation — let's have a conversation.
+    </p>
+
+    <div class="reveal" style="max-width:720px;margin:0 auto;">
+      <!-- What's included block -->
+      <div style="background:var(--white);border:1px solid rgba(28,39,51,0.08);border-radius:24px;padding:48px;margin-bottom:32px;">
+        <div style="text-align:center;margin-bottom:36px;">
+          <div style="font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;">What You Get</div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:700;letter-spacing:-.02em;">Your Complete Teaching Platform</h3>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:36px;">
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--cream);border-radius:12px;">
+            <span style="color:var(--sage);font-weight:700;flex-shrink:0;">✓</span>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;margin-bottom:2px;">Multiple private groups</div>
+              <div style="font-size:.78rem;color:var(--muted);">One per grade, all under your name</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--cream);border-radius:12px;">
+            <span style="color:var(--sage);font-weight:700;flex-shrink:0;">✓</span>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;margin-bottom:2px;">Student Q&A chat</div>
+              <div style="font-size:.78rem;color:var(--muted);">Students ask, you answer — all organized</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--cream);border-radius:12px;">
+            <span style="color:var(--sage);font-weight:700;flex-shrink:0;">✓</span>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;margin-bottom:2px;">File & material sharing</div>
+              <div style="font-size:.78rem;color:var(--muted);">Parents notified on every upload</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--cream);border-radius:12px;">
+            <span style="color:var(--sage);font-weight:700;flex-shrink:0;">✓</span>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;margin-bottom:2px;">Grade tracking</div>
+              <div style="font-size:.78rem;color:var(--muted);">Per student, per assignment, per group</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--cream);border-radius:12px;">
+            <span style="color:var(--sage);font-weight:700;flex-shrink:0;">✓</span>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;margin-bottom:2px;">Parent notifications</div>
+              <div style="font-size:.78rem;color:var(--muted);">SMS & WhatsApp — automatic</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:flex-start;padding:14px;background:var(--cream);border-radius:12px;">
+            <span style="color:var(--sage);font-weight:700;flex-shrink:0;">✓</span>
+            <div>
+              <div style="font-size:.88rem;font-weight:700;margin-bottom:2px;">Payments inside the platform</div>
+              <div style="font-size:.78rem;color:var(--muted);">Fawry, Visa, Vodafone Cash</div>
+            </div>
+          </div>
+        </div>
+        <!-- CTA buttons -->
+        <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap;">
+          <a href="https://wa.me/201225073533" target="_blank" class="btn-primary" style="font-size:1rem;padding:15px 40px;">
+            💬 Message Me on WhatsApp
+          </a>
+          <a href="mailto:bground898@gmail.com" class="btn-secondary" style="font-size:.95rem;padding:15px 28px;">
+            Send an Email
+          </a>
+        </div>
+      </div>
+
+      <p class="cta-note" style="text-align:center;">
+        Have questions before committing? That's completely normal —
+        <a href="https://wa.me/201225073533" target="_blank">send a message</a> and I'll walk you through everything, no pressure.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-logo">
+    <img src="https://raw.githubusercontent.com/cc042/logo/main/logoFavicon.png" alt="Logo" onerror="this.style.display='none'" style="height:32px;width:32px;object-fit:contain;border-radius:6px;margin-right:8px;vertical-align:middle;"/>
+    Youssef<span>.</span>dev
+  </div>
+  <div class="footer-links">
+    <a href="mailto:bground898@gmail.com">bground898@gmail.com</a>
+    <a href="https://wa.me/201225073533" target="_blank">WhatsApp: 01225073533</a>
+    <a href="tel:01225073533">📞 01225073533</a>
+  </div>
+  <div class="footer-right">© 2025 · Built for Independent Teachers</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Stagger reveal children
+  document.querySelectorAll('.features-grid, .why-list, .cta-cards').forEach(grid => {
+    grid.querySelectorAll('.reveal').forEach((el, i) => {
+      el.style.transitionDelay = `${i * 0.08}s`;
+    });
+  });
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.boxShadow = window.scrollY > 20
+      ? '0 4px 24px rgba(28,39,51,0.08)'
+      : 'none';
+  });
+
+  // Smooth anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+    });
+  });
+</script>
+</body>
+</html>
